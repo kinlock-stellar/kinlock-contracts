@@ -305,3 +305,153 @@ fn budget_get_lock() {
 
     assert_budget(&env, "get_lock", 200_000, 150_000);
 }
+
+const KINLOCK_WASM: &[u8] = include_bytes!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../target/wasm32v1-none/release/kinlock.wasm"
+));
+
+#[test]
+fn budget_create_direct_lock() {
+    let Fixture { env, client } = setup();
+    let token = new_token(&env, &client);
+    let sender = Address::generate(&env);
+    let recipient = Address::generate(&env);
+    // Worst-case 12 tranches (MAX_TRANCHES)
+    let mut spec = std::vec::Vec::new();
+    for i in 1..=12u64 {
+        spec.push((MIN_AMOUNT, T0 + i * DAY));
+    }
+    StellarAssetClient::new(&env, &token).mint(&sender, &(12 * MIN_AMOUNT));
+    let ref_hash = BytesN::from_array(&env, &[0xCD; 32]);
+
+    client.create_direct_lock(
+        &sender,
+        &token,
+        &recipient,
+        &tranches(&env, &spec),
+        &ref_hash,
+        &(T0 + 30 * DAY),
+    );
+
+    assert_budget(&env, "create_direct_lock", 1_100_000, 500_000);
+}
+
+#[test]
+fn budget_get_payee() {
+    let Fixture { env, client } = setup();
+    let attester = Address::generate(&env);
+    client.add_attester(&attester);
+    let payee_id = BytesN::from_array(&env, &[10; 32]);
+    let payout = Address::generate(&env);
+    let meta_hash = BytesN::from_array(&env, &[110; 32]);
+    client.register_payee(&attester, &payee_id, &payout, &Category::School, &meta_hash);
+
+    client.get_payee(&payee_id);
+
+    assert_budget(&env, "get_payee", 160_000, 100_000);
+}
+
+#[test]
+fn budget_add_attester() {
+    let Fixture { env, client } = setup();
+    let attester = Address::generate(&env);
+
+    client.add_attester(&attester);
+
+    assert_budget(&env, "add_attester", 220_000, 100_000);
+}
+
+#[test]
+fn budget_remove_attester() {
+    let Fixture { env, client } = setup();
+    let attester = Address::generate(&env);
+    client.add_attester(&attester);
+
+    client.remove_attester(&attester);
+
+    assert_budget(&env, "remove_attester", 180_000, 90_000);
+}
+
+#[test]
+fn budget_add_token() {
+    let Fixture { env, client } = setup();
+    let issuer = Address::generate(&env);
+    let token = env.register_stellar_asset_contract_v2(issuer).address();
+
+    client.add_token(&token);
+
+    assert_budget(&env, "add_token", 220_000, 100_000);
+}
+
+#[test]
+fn budget_remove_token() {
+    let Fixture { env, client } = setup();
+    let token = new_token(&env, &client);
+
+    client.remove_token(&token);
+
+    assert_budget(&env, "remove_token", 180_000, 90_000);
+}
+
+#[test]
+fn budget_set_paused_new_locks() {
+    let Fixture { env, client } = setup();
+
+    client.set_paused_new_locks(&true);
+
+    assert_budget(&env, "set_paused_new_locks", 220_000, 90_000);
+}
+
+#[test]
+fn budget_set_caps() {
+    let Fixture { env, client } = setup();
+
+    client.set_caps(&(100 * MIN_AMOUNT), &(1_000 * MIN_AMOUNT));
+
+    assert_budget(&env, "set_caps", 220_000, 90_000);
+}
+
+#[test]
+fn budget_set_admin() {
+    let Fixture { env, client } = setup();
+    let new_admin = Address::generate(&env);
+
+    client.set_admin(&new_admin);
+
+    assert_budget(&env, "set_admin", 220_000, 90_000);
+}
+
+#[test]
+fn budget_propose_upgrade() {
+    let Fixture { env, client } = setup();
+    let wasm_hash = env.deployer().upload_contract_wasm(KINLOCK_WASM);
+
+    client.propose_upgrade(&wasm_hash);
+
+    assert_budget(&env, "propose_upgrade", 240_000, 100_000);
+}
+
+#[test]
+fn budget_cancel_upgrade() {
+    let Fixture { env, client } = setup();
+    let wasm_hash = env.deployer().upload_contract_wasm(KINLOCK_WASM);
+    client.propose_upgrade(&wasm_hash);
+
+    client.cancel_upgrade();
+
+    assert_budget(&env, "cancel_upgrade", 250_000, 100_000);
+}
+
+#[test]
+fn budget_upgrade() {
+    let Fixture { env, client } = setup();
+    let wasm_hash = env.deployer().upload_contract_wasm(KINLOCK_WASM);
+    client.propose_upgrade(&wasm_hash);
+    env.ledger()
+        .set_timestamp(T0 + kinlock::constants::UPGRADE_TIMELOCK_SECS);
+
+    client.upgrade(&wasm_hash);
+
+    assert_budget(&env, "upgrade", 400_000, 500_000);
+}
