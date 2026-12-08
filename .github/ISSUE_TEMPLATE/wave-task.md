@@ -108,7 +108,7 @@ Run every command and paste the real output in the PR. We do not accept "should 
 ## Tier and effort
 
 `tier/trivial` | `tier/medium` | `tier/high` · roughly \<hours or days\>. Definitions and the Wave
-point mapping: `docs/wave-issue-format.md` in `Kinlock-Org/.github`.
+point mapping: `docs/wave-issue-format.md` in `kinlock-stellar/.github`.
 
 ## Related roadmap rows
 

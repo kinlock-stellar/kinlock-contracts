@@ -1,4 +1,4 @@
-> Synced from Kinlock-Org/.github. Do not edit here.
+> Synced from kinlock-stellar/.github. Do not edit here.
 
 # 0012 — Payee `decline` instead of mutual cancel
 Status: Accepted

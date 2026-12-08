@@ -1,4 +1,4 @@
-> Synced from Kinlock-Org/.github. Do not edit here.
+> Synced from kinlock-stellar/.github. Do not edit here.
 
 # 0015 — Refund on payee Revoked, and after Suspended + grace
 Status: Accepted

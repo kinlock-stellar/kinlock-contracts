@@ -23,7 +23,7 @@ jq --arg version "$VERSION" '
   | .version = $version
   | .description = "Generated TypeScript bindings for the Kinlock Soroban contract"
   | .license = "Apache-2.0"
-  | .repository = {type: "git", url: "https://github.com/Kinlock-Org/kinlock-contracts", directory: "bindings/typescript"}
+  | .repository = {type: "git", url: "https://github.com/kinlock-stellar/kinlock-contracts", directory: "bindings/typescript"}
   | .files = ["dist"]
   | .publishConfig = {access: "public"}
   | .dependencies["@stellar/stellar-sdk"] = "17.2.1"

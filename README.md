@@ -1,14 +1,14 @@
 # kinlock-contracts
 
-[![CI](https://github.com/Kinlock-Org/kinlock-contracts/actions/workflows/ci.yml/badge.svg)](https://github.com/Kinlock-Org/kinlock-contracts/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Kinlock-Org/kinlock-contracts/badge)](https://scorecard.dev/viewer/?uri=github.com/Kinlock-Org/kinlock-contracts)
+[![CI](https://github.com/kinlock-stellar/kinlock-contracts/actions/workflows/ci.yml/badge.svg)](https://github.com/kinlock-stellar/kinlock-contracts/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/kinlock-stellar/kinlock-contracts/badge)](https://scorecard.dev/viewer/?uri=github.com/kinlock-stellar/kinlock-contracts)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 The `kinlock` Soroban contract — payee registry and lock vault in one contract, modular code — plus its tests, deploy tooling, and generated TypeScript bindings.
 
 > **Status: functionally complete, hardening open.** All 18 entry points — `__constructor` plus 17 callable functions, all in the single `#[contractimpl]` in `contracts/kinlock/src/lib.rs` — are implemented with 107 unit tests and property tests over invariants 1–10, deployed to testnet behind a 2-of-3 multisig. Budget tests (`M1-16`), the integration suite (`M1-15`), the internal review (`M1-22`), and the external audit (`H-04`) are still open — which is exactly the gap between "testnet pilot" and "mainnet". See `ROADMAP.md`.
 
-**Try it live (testnet):** [kinlock-app.vercel.app](https://kinlock-app.vercel.app) · **Docs:** [kinlock-org.github.io](https://kinlock-org.github.io) · **Deployment:** [`DEPLOYMENTS.md`](DEPLOYMENTS.md)
+**Try it live (testnet):** [kinlock-app.vercel.app](https://kinlock-app.vercel.app) · **Docs:** [kinlock-stellar.github.io](https://kinlock-stellar.github.io) · **Deployment:** [`DEPLOYMENTS.md`](DEPLOYMENTS.md)
 
 ## See it in action
 
@@ -82,20 +82,19 @@ Current testnet: `CCSHDQFRYFC3AHV5NE6ULQW6X2CMG5RPANBORDXJGSUD6UKECASJQBRI`, 2-o
 
 | Name | Role | GitHub | Contact |
 |---|---|---|---|
-| Adenike Ajala | Core Maintainer (Smart Contracts & Protocol) | [@abrcrmb](https://github.com/abrcrmb) | [Email](mailto:adenikeajala2018@gmail.com) |
-| Ayobami Yazar | Core Maintainer (Full-Stack & Integrations) | [@YazarAyobami](https://github.com/YazarAyobami) | [Email](mailto:Yazarayobami76@gmail.com) |
+| king-daveed | Core Maintainer | [@king-daveed](https://github.com/king-daveed) | [Email](mailto:davidayobami123@gmail.com) |
 
 ## Community & Discussions
 
-- **Discussions:** [GitHub Discussions](https://github.com/Kinlock-Org/kinlock-contracts/discussions)
-- **Documentation Portal:** [kinlock-org.github.io](https://kinlock-org.github.io)
+- **Discussions:** [GitHub Discussions](https://github.com/kinlock-stellar/kinlock-contracts/discussions)
+- **Documentation Portal:** [kinlock-stellar.github.io](https://kinlock-stellar.github.io)
 - **Report Security Vulnerabilities:** Follow [`SECURITY.md`](SECURITY.md)
 
 ## Contributors
 
 Thanks to everyone who has contributed to Kinlock!
 
-[![Contributors](https://contrib.rocks/image?repo=Kinlock-Org/kinlock-contracts)](https://github.com/Kinlock-Org/kinlock-contracts/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=kinlock-stellar/kinlock-contracts)](https://github.com/kinlock-stellar/kinlock-contracts/graphs/contributors)
 
 ## Read first
 
@@ -106,6 +105,6 @@ Thanks to everyone who has contributed to Kinlock!
 
 Contract changes are **ask-first** and labeled `security-sensitive`: entry points, storage layout, events, invariants, constants, errors, auth, or where funds can go.
 
-Docs in `docs/` are read-only copies synced from [Kinlock-Org/.github](https://github.com/Kinlock-Org/.github).
+Docs in `docs/` are read-only copies synced from [kinlock-stellar/.github](https://github.com/kinlock-stellar/.github).
 
-Found a documentation gap (missing, unclear, or outdated docs)? File it at [Kinlock-Org.github.io](https://github.com/Kinlock-Org/Kinlock-Org.github.io/issues/new/choose) with `area:contract`, the org's documentation hub, not here.
+Found a documentation gap (missing, unclear, or outdated docs)? File it at [kinlock-stellar.github.io](https://github.com/kinlock-stellar/kinlock-stellar.github.io/issues/new/choose) with `area:contract`, the org's documentation hub, not here.

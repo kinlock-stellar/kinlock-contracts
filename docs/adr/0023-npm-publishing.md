@@ -1,4 +1,4 @@
-> Synced from Kinlock-Org/.github. Do not edit here.
+> Synced from kinlock-stellar/.github. Do not edit here.
 
 # 0023 — Publish TypeScript packages to npm under @kinlock
 Status: Superseded by ADR-0026 (2026-10-07)

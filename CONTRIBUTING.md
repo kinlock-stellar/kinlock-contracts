@@ -1,6 +1,6 @@
 # Contributing to kinlock-contracts
 
-Follow the org-wide guide: [Kinlock-Org/.github CONTRIBUTING.md](https://github.com/Kinlock-Org/.github/blob/main/CONTRIBUTING.md).
+Follow the org-wide guide: [kinlock-stellar/.github CONTRIBUTING.md](https://github.com/kinlock-stellar/.github/blob/main/CONTRIBUTING.md).
 
 > **Every PR must update `ROADMAP.md`** (row statuses, new rows, Changelog entry). CI enforces it.
 
