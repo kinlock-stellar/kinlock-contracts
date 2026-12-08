@@ -11,7 +11,7 @@ This document explains the testing layout, requirements, and execution commands 
 ## Test Layout
 
 1. **Unit Tests (`contracts/kinlock/src/test/`):**
-   - 107 unit tests verifying individual functions, entry points, access controls (`admin_tests.rs`, `auth_tests.rs`), lock lifecycle (`create_lock_tests.rs`, `release_tests.rs`, `refund_decline_tests.rs`), TTL extensions (`ttl_tests.rs`), and contract upgrades (`upgrade_tests.rs`).
+   - 116 unit tests verifying individual functions, entry points, access controls (`admin_tests.rs`, `auth_tests.rs`), lock lifecycle (`create_lock_tests.rs`, `release_tests.rs`, `refund_decline_tests.rs`), TTL extensions (`ttl_tests.rs`), and contract upgrades (`upgrade_tests.rs`).
 2. **Property Tests (`contracts/kinlock/tests/properties.rs`):**
    - Proptest harness testing 64 random sequences of operations against invariant guarantees defined in `ARCHITECTURE.md` §4.6.
 3. **Integration Test Suite (`contracts/kinlock/tests/integration.rs`):**
