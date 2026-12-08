@@ -30,7 +30,7 @@ This document provides a single-page executive and technical summary for the Dri
 | **Documentation Hub** | [kinlock-stellar.github.io](https://kinlock-stellar.github.io) |
 | **Contract ID (Testnet)** | [`CCSHDQFRYFC3AHV5NE6ULQW6X2CMG5RPANBORDXJGSUD6UKECASJQBRI`](https://stellar.expert/explorer/testnet/contract/CCSHDQFRYFC3AHV5NE6ULQW6X2CMG5RPANBORDXJGSUD6UKECASJQBRI) |
 | **Admin Address (2-of-3 Multisig)** | `GDTJN6RPBRSW4XLX7GHFSTRZJA7PRJUCI5DZLZ3LL2Y24EOJVQ4E7SHB` |
-| **Allowlisted USDC SAC Address** | `CAQCFVLOBWSG3DRR6CE67D5Q46MVAJWJ2K7G4GB5T3D56D3N25T7P2N6` |
+| **Allowlisted USDC SAC Address** | `CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA` |
 | **Stellar Expert Block Explorer** | [View Contract on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CCSHDQFRYFC3AHV5NE6ULQW6X2CMG5RPANBORDXJGSUD6UKECASJQBRI) |
 | **Product Video Demo** | [media/kinlock-brag.mp4](media/kinlock-brag.mp4) |
 | **Official Release Tag** | [`v0.1.0-testnet`](https://github.com/kinlock-stellar/kinlock-contracts/releases/tag/v0.1.0-testnet) |

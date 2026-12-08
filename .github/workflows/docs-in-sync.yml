@@ -1,5 +1,4 @@
 # Fails if this repo's vendored docs/ differ from the canonical copies in kinlock-stellar/.github.
-# DRAFT (ask-first: CI).
 name: docs-in-sync
 on:
   pull_request:

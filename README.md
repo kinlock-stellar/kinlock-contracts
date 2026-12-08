@@ -6,7 +6,7 @@
 
 The `kinlock` Soroban contract — payee registry and lock vault in one contract, modular code — plus its tests, deploy tooling, and generated TypeScript bindings.
 
-> **Status: functionally complete, hardening open.** All 18 entry points — `__constructor` plus 17 callable functions, all in the single `#[contractimpl]` in `contracts/kinlock/src/lib.rs` — are implemented with 107 unit tests and property tests over invariants 1–10, deployed to testnet behind a 2-of-3 multisig. Budget tests (`M1-16`), the integration suite (`M1-15`), the internal review (`M1-22`), and the external audit (`H-04`) are still open — which is exactly the gap between "testnet pilot" and "mainnet". See `ROADMAP.md`.
+> **Status: functionally complete, hardening open.** All 18 entry points — `__constructor` plus 17 callable functions, all in the single `#[contractimpl]` in `contracts/kinlock/src/lib.rs` — are implemented with 116 unit tests and property tests over invariants 1–10, deployed to testnet behind a 2-of-3 multisig. Budget tests (`M1-16`), the integration suite (`M1-15`), the internal review (`M1-22`), and the external audit (`H-04`) are still open — which is exactly the gap between "testnet pilot" and "mainnet". See `ROADMAP.md`.
 
 **Try it live (testnet):** [kinlock-app.vercel.app](https://kinlock-app.vercel.app) · **Docs:** [kinlock-stellar.github.io](https://kinlock-stellar.github.io) · **Deployment:** [`DEPLOYMENTS.md`](DEPLOYMENTS.md)
 
@@ -56,7 +56,7 @@ Toolchain is pinned in `rust-toolchain.toml` (Rust 1.96.1, `wasm32v1-none`); `so
 
 ## Tests
 
-- **107 unit tests** in `contracts/kinlock/src/test/`: every entry point's success path and every failure path, each `create_lock` validation, explicit-auth assertions (`env.auths()`, not only `mock_all_auths`), boundary timestamps, TTL behavior, and an upgrade test using the real compiled WASM.
+- **116 unit tests** in `contracts/kinlock/src/test/`: every entry point's success path and every failure path, each `create_lock` validation, explicit-auth assertions (`env.auths()`, not only `mock_all_auths`), boundary timestamps, TTL behavior, and an upgrade test using the real compiled WASM.
 - **Property tests** in `contracts/kinlock/tests/properties.rs`: random sequences of create, release, refund, decline, status and payout changes, time jumps, pause, allowlist and roster changes, and frozen accounts, with all ten invariants re-checked after every step (invariants 1–9 asserted directly in `check_invariants()`, invariant 10 asserted across each operation failure).
 - **Integration tests** in `contracts/kinlock/tests/integration.rs` (`M1-15`): end-to-end integration suite covering classic G-address to C-address payees, C-address callers (contract wallets), missing/unauthorized USDC trustline revert and retry, partial release followed by refund and decline remainder accounting, and allowlist removal with open locks. Detailed guide: [`docs/TESTING.md`](docs/TESTING.md).
 - `tests/budget.rs` budget tests (`M1-16`) evaluate operation metering with Soroban testutils.

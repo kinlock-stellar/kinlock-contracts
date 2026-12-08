@@ -3,7 +3,6 @@
 # be configured to edit ROADMAP.md itself. A job skipped by this `if` reports "Success"
 # and does not block the required check (verified against GitHub's own docs on status
 # checks before relying on it).
-# DRAFT (ask-first: CI).
 name: roadmap-check
 on:
   pull_request:
