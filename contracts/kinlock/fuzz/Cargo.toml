@@ -1,0 +1,35 @@
+[package]
+name = "kinlock-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+# Isolated from the root Cargo workspace so `cargo test --workspace` and
+# `stellar contract build` stay fast on stable Rust without nightly/libfuzzer.
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+kinlock = { path = ".." }
+soroban-sdk = { version = "29.0.1", features = ["testutils"] }
+
+[[bin]]
+name = "fuzz_create_lock"
+path = "fuzz_targets/fuzz_create_lock.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_release_refund"
+path = "fuzz_targets/fuzz_release_refund.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_upgrade_timelock"
+path = "fuzz_targets/fuzz_upgrade_timelock.rs"
+test = false
+doc = false

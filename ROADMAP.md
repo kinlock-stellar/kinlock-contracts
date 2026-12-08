@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Last updated** | 2026-12-08 (chore/rebrand-kinlock-stellar: Rebrand docs, CODEOWNERS, bindings repo metadata, and workflows to kinlock-stellar / king-daveed; sync canonical docs) |
+| **Last updated** | 2026-12-08 (`test/cargo-fuzz-targets-2`: Add cargo-fuzz targets, seed corpus, and stable smoke tests for #2) |
 | **Docs baseline** | v0.3, worldwide scope (`PRD.md`, `ARCHITECTURE.md`, `ARCHITECTURE_ESSENTIALS.md`, `AGENTS.md`, `CLAUDE.md`, `project_structure.md`) |
 | **Current phase** | Phase 0 (Foundations) → starting Phase 1 (M0 Validate) |
 | **Readiness** | See [§3](#3-progress-snapshot) |
@@ -542,6 +542,7 @@ Newest first. One entry per PR. Required for every contribution (see §2).
 
 | Date | PR / ref | Repo | Rows touched | Summary |
 |---|---|---|---|---|
+| 2026-12-08 | `test/cargo-fuzz-targets-2` | contracts | no row changes (`H-01`, `H-02` fuzz harness) | Added isolated `contracts/kinlock/fuzz/` crate with three `cargo-fuzz` targets (`fuzz_create_lock`, `fuzz_release_refund`, `fuzz_upgrade_timelock`), seed corpus, `README.md`, and stable-Rust `tests/fuzz_smoke.rs` (3 tests passing). Closes #2. |
 | 2026-12-08 | `chore/rebrand-kinlock-stellar` | contracts | no row changes | Rebrand docs, CODEOWNERS, bindings repo metadata, and workflows to kinlock-stellar / king-daveed; sync canonical docs; bump `serde_json` 1.0.151 -> 1.0.157 in `Cargo.lock` (`RUSTSEC-2026-0649/0650/0659`) |
 | 2026-12-06 | `ci/audit-refresh` | contracts | no row changes | Cleared the `cargo audit` failure on `main`: `curve25519-dalek` 5.x lock entry bumped 5.0.0 -> 5.1.0 (RUSTSEC-2026-0620), `rustix` 1.1.5 -> 1.1.6 (RUSTSEC-2026-0486). Both remaining advisories stay as dated, justified entries in `.cargo/audit.toml`: `crypto-bigint` 0.5.5 (RUSTSEC-2026-0387, pinned by `elliptic-curve` 0.13) and the 4.1.3 `curve25519-dalek` pinned by `ed25519-dalek` in the Soroban host (RUSTSEC-2026-0620). The same PR regenerated the stale TypeScript bindings, which `main` had left behind after the admin/timelock work (`set_admin`, `propose_upgrade`, `cancel_upgrade` and the new `Error` variants were missing from `bindings/typescript`) -- that is a generated output, not a contract change. Verified: `cargo check --workspace --all-targets` passes, `cargo audit` exits 0 with warnings only, and `scripts/gen-bindings.sh` reproduces the committed bindings. |
 | 2026-11-01 | `fix/scorecard-hardening` | contracts | M1-52 DONE | OpenSSF Scorecard hardening: enriched SECURITY.md with explicit vulnerability reporting instructions and response/disclosure timelines (acknowledgement <48h, triage <5d, coordinated disclosure). All 111 unit tests, 9 budget tests, 5 integration tests, and proptest invariants pass. |
