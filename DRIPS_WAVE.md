@@ -1,8 +1,8 @@
 # Kinlock — Drips Wave Application & Review Summary
 
 > Program: [Stellar Wave on Drips Network](https://www.drips.network/wave/stellar) (backed by the Stellar Development Foundation)  
-> Organization: [`Kinlock-Org`](https://github.com/Kinlock-Org)  
-> Repository: `Kinlock-Org/kinlock-contracts` (Smart Contract Core & TypeScript Bindings)
+> Organization: [`kinlock-stellar`](https://github.com/kinlock-stellar)  
+> Repository: `kinlock-stellar/kinlock-contracts` (Smart Contract Core & TypeScript Bindings)
 
 This document provides a single-page executive and technical summary for the Drips Wave review panel evaluating Kinlock for inclusion in the Stellar Wave Program.
 
@@ -27,19 +27,19 @@ This document provides a single-page executive and technical summary for the Dri
 | Resource | Link / Reference |
 |---|---|
 | **Live Web App (Testnet)** | [kinlock-app.vercel.app](https://kinlock-app.vercel.app) |
-| **Documentation Hub** | [kinlock-org.github.io](https://kinlock-org.github.io) |
+| **Documentation Hub** | [kinlock-stellar.github.io](https://kinlock-stellar.github.io) |
 | **Contract ID (Testnet)** | [`CCSHDQFRYFC3AHV5NE6ULQW6X2CMG5RPANBORDXJGSUD6UKECASJQBRI`](https://stellar.expert/explorer/testnet/contract/CCSHDQFRYFC3AHV5NE6ULQW6X2CMG5RPANBORDXJGSUD6UKECASJQBRI) |
 | **Admin Address (2-of-3 Multisig)** | `GDTJN6RPBRSW4XLX7GHFSTRZJA7PRJUCI5DZLZ3LL2Y24EOJVQ4E7SHB` |
 | **Allowlisted USDC SAC Address** | `CAQCFVLOBWSG3DRR6CE67D5Q46MVAJWJ2K7G4GB5T3D56D3N25T7P2N6` |
 | **Stellar Expert Block Explorer** | [View Contract on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CCSHDQFRYFC3AHV5NE6ULQW6X2CMG5RPANBORDXJGSUD6UKECASJQBRI) |
 | **Product Video Demo** | [media/kinlock-brag.mp4](media/kinlock-brag.mp4) |
-| **Official Release Tag** | [`v0.1.0-testnet`](https://github.com/Kinlock-Org/kinlock-contracts/releases/tag/v0.1.0-testnet) |
+| **Official Release Tag** | [`v0.1.0-testnet`](https://github.com/kinlock-stellar/kinlock-contracts/releases/tag/v0.1.0-testnet) |
 
 ---
 
 ## 3. Reviewer Checklist & Repository Hygiene
 
-- [x] **Hosted under Organization:** [`Kinlock-Org`](https://github.com/Kinlock-Org)
+- [x] **Hosted under Organization:** [`kinlock-stellar`](https://github.com/kinlock-stellar)
 - [x] **Permissive License:** Apache-2.0 ([`LICENSE`](LICENSE))
 - [x] **Branch Protection:** Enforced on `main` (requires peer PR approvals and passing status checks)
 - [x] **Continuous Integration (CI):** Green GitHub Actions running `cargo fmt`, `cargo clippy -D warnings`, `cargo test --workspace`, and `stellar contract build`
@@ -67,8 +67,8 @@ Issues for external contributors follow a strict three-tier complexity mapping a
 
 > **Task Safety Rule:** In accordance with `AGENTS.md` and `PRD.md`, security-critical contract modifications (`contracts/kinlock/src/**`, state layouts, fund exits) are restricted to maintainers. Wave tasks focus on additive test suites, fuzzing harnesses, boundary test fixtures, and documentation references.
 
-- **Active Bounty Issues:** [Kinlock Contracts Wave Issues](https://github.com/Kinlock-Org/kinlock-contracts/issues?q=is%3Aissue+is%3Aopen+label%3Adrips-wave%2Cwave)
-- **Contribution Guide:** [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/wave-issue-format.md`](https://github.com/Kinlock-Org/.github/blob/main/docs/wave-issue-format.md)
+- **Active Bounty Issues:** [Kinlock Contracts Wave Issues](https://github.com/kinlock-stellar/kinlock-contracts/issues?q=is%3Aissue+is%3Aopen+label%3Adrips-wave%2Cwave)
+- **Contribution Guide:** [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/wave-issue-format.md`](https://github.com/kinlock-stellar/.github/blob/main/docs/wave-issue-format.md)
 
 ---
 
@@ -76,5 +76,4 @@ Issues for external contributors follow a strict three-tier complexity mapping a
 
 | Name | Role | GitHub | Contact |
 |---|---|---|---|
-| Adenike Ajala | Core Maintainer (Smart Contracts & Protocol) | [@abrcrmb](https://github.com/abrcrmb) | [Email](mailto:adenikeajala2018@gmail.com) |
-| Ayobami Yazar | Core Maintainer (Full-Stack & Integrations) | [@YazarAyobami](https://github.com/YazarAyobami) | [Email](mailto:Yazarayobami76@gmail.com) |
+| king-daveed | Core Maintainer | [@king-daveed](https://github.com/king-daveed) | [Email](mailto:davidayobami123@gmail.com) |

@@ -1,12 +1,11 @@
 # Security
 
-Please report vulnerabilities privately. Policy: [Kinlock-Org/.github SECURITY.md](https://github.com/Kinlock-Org/.github/blob/main/SECURITY.md).
+Please report vulnerabilities privately. Policy: [kinlock-stellar/.github SECURITY.md](https://github.com/kinlock-stellar/.github/blob/main/SECURITY.md).
 
 ## Reporting a Vulnerability
 
 Kinlock smart contracts handle user funds and institutional escrow balances on Stellar. If you discover a security vulnerability or invariant violation, **do not open a public issue.** Report it privately through GitHub's "Report a vulnerability" (Private Security Advisories) on this repository, or email the maintainers directly:
-- `adenikeajala2018@gmail.com`
-- `Yazarayobami76@gmail.com`
+- `davidayobami123@gmail.com`
 
 ## Response & Disclosure Timelines
 

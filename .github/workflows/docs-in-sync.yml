@@ -1,4 +1,4 @@
-# Fails if this repo's vendored docs/ differ from the canonical copies in Kinlock-Org/.github.
+# Fails if this repo's vendored docs/ differ from the canonical copies in kinlock-stellar/.github.
 # DRAFT (ask-first: CI).
 name: docs-in-sync
 on:
@@ -14,6 +14,6 @@ jobs:
           path: repo
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: Kinlock-Org/.github
+          repository: kinlock-stellar/.github
           path: canonical
       - run: canonical/scripts/sync-docs.sh --check repo
