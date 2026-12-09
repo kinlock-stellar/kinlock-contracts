@@ -105,6 +105,8 @@ Thanks to everyone who has contributed to Kinlock!
 
 Contract changes are **ask-first** and labeled `security-sensitive`: entry points, storage layout, events, invariants, constants, errors, auth, or where funds can go.
 
+Error codes and events are documented in [`docs/ERRORS.md`](docs/ERRORS.md) and [`docs/EVENTS.md`](docs/EVENTS.md) (see also `docs/ARCHITECTURE.md` §4.4). The source of truth is the code: every `#[contracterror]` variant in `contracts/kinlock/src/errors.rs` (including the retired codes `1` and `27`) and every `#[contractevent]` struct in `contracts/kinlock/src/events.rs`. Any change to either file must be mirrored in the canonical docs in `kinlock-stellar/.github`. If you find drift between the code and these docs, report it there.
+
 Docs in `docs/` are read-only copies synced from [kinlock-stellar/.github](https://github.com/kinlock-stellar/.github).
 
 Found a documentation gap (missing, unclear, or outdated docs)? File it at [kinlock-stellar.github.io](https://github.com/kinlock-stellar/kinlock-stellar.github.io/issues/new/choose) with `area:contract`, the org's documentation hub, not here.
